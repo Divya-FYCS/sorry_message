@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fef6f4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>For My Yaggu Baby 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fef6f4;
+      --card: #fffbfa;
+      --accent: #c97b84;
+      --accent-soft: #e8b4bc;
+      --text: #3d2c2e;
+      --text-soft: #6b5356;
+      --shadow: rgba(201, 123, 132, 0.15);
+      --yes: #7ba872;
+      --no-soft: #c97b84;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Decorative background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-soft) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, var(--accent-soft) 0%, transparent 40%),
+        radial-gradient(ellipse 60% 40% at 0% 100%, var(--accent-soft) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* Shared view styles */
+    .view {
+      display: none;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: clamp(1.5rem, 5vw, 2.25rem);
+      box-shadow: 0 20px 60px var(--shadow), 0 0 0 1px rgba(255,255,255,0.8) inset;
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 1.75rem);
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .letter-body {
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      line-height: 1.7;
+      color: var(--text-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-body p {
+      margin-bottom: 0.75rem;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .question {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 3.5vw, 1.4rem);
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.9rem 1.75rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      min-width: 120px;
+      min-height: 44px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-yes {
+      background: var(--yes);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(123, 168, 114, 0.35);
+    }
+
+    .btn-yes:hover {
+      box-shadow: 0 6px 28px rgba(123, 168, 114, 0.45);
+    }
+
+    .btn-no {
+      background: var(--no-soft);
+      color: #fff;
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+
+    .btn-no:hover {
+      box-shadow: 0 6px 28px rgba(201, 123, 132, 0.4);
+    }
+
+    /* View 2: Sorry message (Yes) */
+    .sorry-message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.8vw, 1.2rem);
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    .sorry-message p {
+      margin-bottom: 1rem;
+    }
+
+    .heart-line {
+      text-align: center;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-top: 1rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .back-link:hover {
+      opacity: 0.8;
+    }
+
+    /* View 3: No na plea */
+    .plea-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 4vw, 1.65rem);
+      font-weight: 600;
+      color: var(--no-soft);
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .plea-sub {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--text-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .plea-message {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-soft);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .accept-btn-wrap {
+      text-align: center;
+    }
+
+    .btn-accept {
+      background: linear-gradient(135deg, var(--yes), #8fc984);
+      color: #fff;
+      font-size: 1.05rem;
+      padding: 1rem 2rem;
+      box-shadow: 0 6px 24px rgba(123, 168, 114, 0.4);
+    }
+
+    /* Desktop: slightly larger card */
+    @media (min-width: 600px) {
+      .container {
+        max-width: 480px;
+      }
+
+      .card {
+        padding: 2.5rem;
+      }
+
+      .btn {
+        min-width: 130px;
+        padding: 1rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Page 1: Sorry letter + Yes/No -->
+    <div id="view-letter" class="view active">
+      <div class="card">
+        <h1 class="letter-title">A Sorry Message for My Yaggu Baby</h1>
+        <div class="letter-body">
+          <p>I know I messed up, and I’m truly sorry. You mean the world to me, and I never want to hurt you or make you feel less than you are.</p>
+          <p>I’m sorry bacha, Bs yehi tha tu kyu ny samj para mujhe. I want to do better and be better for you.</p>
+        </div>
+        <p class="question">Could you accept my sorry?</p>
+        <div class="buttons">
+          <button type="button" class="btn btn-yes" id="btn-yes" aria-label="Yes, I accept">Yes</button>
+          <button type="button" class="btn btn-no" id="btn-no" aria-label="No">No</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 2: Full sorry message (after Yes) -->
+    <div id="view-yes" class="view">
+      <div class="card">
+        <h2 class="letter-title">Thank You for Accepting</h2>
+        <div class="sorry-message">
+          <p>Thank you for giving me another chance. I promise to be more careful with your heart and to show you every day how much you matter to me.</p>
+          <p>I love you more than words can say. You’re my baby, my person, and I’m so grateful you’re in my life.</p>
+          <p style="text-align: center;">I love you Mera Pyara Bacha!</p>
+        </div>
+        <p class="heart-line">♥ ♥ ♥</p>
+        <a href="#" class="back-link" id="back-from-yes">← Back to letter</a>
+      </div>
+    </div>
+
+    <!-- Page 3: No na – please accept (after No) -->
+    <div id="view-no" class="view">
+      <div class="card">
+        <h2 class="plea-title">No na…</h2>
+        <p class="plea-sub">Please accept my sorry</p>
+        <p class="plea-message">I get it if you’re still upset. I’m not going anywhere. Whenever you’re ready, I’ll be here waiting with my sorry and my love.</p>
+        <div class="accept-btn-wrap">
+          <button type="button" class="btn btn-yes btn-accept" id="btn-accept-anyway">I accept your sorry</button>
+        </div>
+        <a href="#" class="back-link" id="back-from-no" style="display:block; text-align:center; margin-top:1rem;">← Back to letter</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const viewLetter = document.getElementById('view-letter');
+    const viewYes = document.getElementById('view-yes');
+    const viewNo = document.getElementById('view-no');
+    const btnYes = document.getElementById('btn-yes');
+    const btnNo = document.getElementById('btn-no');
+    const btnAcceptAnyway = document.getElementById('btn-accept-anyway');
+    const backFromYes = document.getElementById('back-from-yes');
+    const backFromNo = document.getElementById('back-from-no');
+
+    function showView(view) {
+      viewLetter.classList.remove('active');
+      viewYes.classList.remove('active');
+      viewNo.classList.remove('active');
+      view.classList.add('active');
+    }
+
+    btnYes.addEventListener('click', () => showView(viewYes));
+    btnNo.addEventListener('click', () => showView(viewNo));
+    btnAcceptAnyway.addEventListener('click', () => showView(viewYes));
+
+    backFromYes.addEventListener('click', (e) => {
+      e.preventDefault();
+      showView(viewLetter);
+    });
+    backFromNo.addEventListener('click', (e) => {
+      e.preventDefault();
+      showView(viewLetter);
+    });
+  </script>
+</body>
+</html>
